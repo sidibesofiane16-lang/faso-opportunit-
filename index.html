@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b6b45">
+<title>FasoOpportunités — Les opportunités du Burkina Faso</title>
+<style>
+:root{--green:#0b6b45;--green2:#e8f5ee;--ink:#17231d;--muted:#64736b;--line:#e3eae5;--gold:#f2bd43}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#f7faf8}
+header{background:var(--green);color:white;padding:18px max(18px,calc((100% - 1080px)/2));}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.tag{font-size:13px;opacity:.9;margin-top:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}nav button{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:999px;padding:9px 13px;cursor:pointer}nav button.active{background:white;color:var(--green);font-weight:700}
+main{max-width:1080px;margin:22px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#0b6b45,#16885b);color:white;border-radius:20px;padding:25px;margin-bottom:18px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.hero p{max-width:650px;line-height:1.5;margin:0 0 16px;color:#e6f5ec}.search{display:flex;gap:8px;flex-wrap:wrap}.search input{flex:1;min-width:190px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);width:100%}button,.btn{font:inherit;cursor:pointer}.primary{background:var(--gold);color:#28200c;border:0;border-radius:10px;padding:11px 16px;font-weight:750}.secondary{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:var(--green);font-weight:650}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filters button{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:999px}.filters button.active{background:var(--green2);border-color:#9ac9ad;color:var(--green);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 3px 12px #173c2510}.pill{display:inline-block;border-radius:999px;padding:4px 9px;background:var(--green2);color:var(--green);font-size:12px;font-weight:700}.card h3{margin:10px 0 6px;font-size:18px}.meta{color:var(--muted);font-size:13px;line-height:1.5}.desc{line-height:1.5;font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px}.section-title h2{font-size:21px;margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin:15px 0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}.field.full{grid-column:1/-1}.notice{background:#fff8e7;border:1px solid #f3dfaa;padding:12px;border-radius:12px;color:#594718;font-size:13px;line-height:1.5}.empty{padding:30px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd8cf;border-radius:14px}
+footer{max-width:1080px;margin:35px auto;padding:18px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.hidden{display:none!important}.detail{white-space:pre-wrap;line-height:1.6}
+@media(max-width:600px){header{padding:16px}.hero{padding:20px}.section-title{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body>
+<header><div class="brand">🇧🇫 FasoOpportunités</div><div class="tag">Les opportunités du Burkina Faso, au même endroit.</div>
+<nav id="nav"><button class="active" data-page="home">Accueil</button><button data-page="submit">Proposer une annonce</button><button data-page="about">À propos</button><button data-page="admin">Administration</button></nav></header>
+<main>
+<section id="home">
+<div class="hero"><h1>La prochaine opportunité peut commencer ici.</h1><p>Découvre des offres d'emploi, de stage et des bourses. Vérifie toujours les conditions et la source avant de candidater.</p>
+<div class="search"><input id="q" placeholder="Rechercher un métier, une formation, un mot-clé…"><button class="primary" id="searchBtn">Rechercher</button></div></div>
+<div class="filters" id="filters"><button class="active" data-cat="Toutes">Toutes</button><button data-cat="Emploi">Emplois</button><button data-cat="Stage">Stages</button><button data-cat="Bourse">Bourses</button></div>
+<div class="section-title"><h2>Dernières opportunités</h2><span class="meta" id="count"></span></div>
+<div class="grid" id="listing"></div>
+</section>
+<section id="submit" class="hidden">
+<div class="section-title"><h2>Proposer une annonce</h2></div>
+<div class="notice">Les propositions sont enregistrées uniquement sur cet appareil dans cette version de démonstration. Elles ne sont pas envoyées à l'équipe FasoOpportunités. Ne partage aucune donnée personnelle sensible.</div>
+<form class="panel" id="proposalForm"><div class="formgrid">
+<div class="field"><label>Catégorie *</label><select name="category" required><option>Emploi</option><option>Stage</option><option>Bourse</option></select></div>
+<div class="field"><label>Intitulé *</label><input name="title" required maxlength="100" placeholder="Ex. Assistant comptable"></div>
+<div class="field"><label>Organisation *</label><input name="org" required maxlength="100"></div>
+<div class="field"><label>Ville ou région</label><input name="location" maxlength="80" placeholder="Ex. Ouagadougou / National"></div>
+<div class="field"><label>Date limite</label><input name="deadline" type="date"></div>
+<div class="field"><label>Lien officiel de l'annonce</label><input name="url" type="url" placeholder="https://…"></div>
+<div class="field full"><label>Description et conditions *</label><textarea name="description" rows="4" required maxlength="1200"></textarea></div>
+<div class="field full"><label>Source (site officiel, organisme, document…)</label><input name="source" maxlength="180"></div>
+</div><p><button class="primary">Enregistrer la proposition</button></p><div id="proposalMsg" class="meta" aria-live="polite"></div></form>
+</section>
+<section id="about" class="hidden"><div class="section-title"><h2>À propos de FasoOpportunités</h2></div><div class="panel"><p><b>Notre mission :</b> rendre les opportunités d'emploi, de stage et de bourse plus faciles à trouver au Burkina Faso.</p><p>La plateforme est un service d'information. Elle ne recrute pas directement et ne garantit aucune sélection.</p><p><b>Notre engagement :</b> indiquer la source, la date de vérification et la date limite lorsqu'elles sont disponibles.</p><div class="notice">Attention aux arnaques : ne paie jamais une personne qui promet un emploi ou une bourse. Vérifie les annonces auprès de l'organisme officiel.</div></div></section>
+<section id="admin" class="hidden"><div class="section-title"><h2>Administration — démonstration locale</h2></div><div class="notice">Cette zone n'est pas protégée par une véritable authentification. Elle sert uniquement à tester l'ajout et la suppression d'annonces sur cet appareil. Ne l'utilise pas pour gérer des données réelles en ligne.</div>
+<form class="panel" id="adminForm"><h3>Ajouter une annonce de démonstration</h3><div class="formgrid">
+<div class="field"><label>Catégorie *</label><select name="category"><option>Emploi</option><option>Stage</option><option>Bourse</option></select></div>
+<div class="field"><label>Intitulé *</label><input name="title" required></div><div class="field"><label>Organisation *</label><input name="org" required></div>
+<div class="field"><label>Lieu</label><input name="location"></div><div class="field"><label>Date limite</label><input name="deadline" type="date"></div>
+<div class="field"><label>Lien officiel</label><input name="url" type="url"></div><div class="field"><label>Source</label><input name="source"></div>
+<div class="field full"><label>Description *</label><textarea name="description" rows="3" required></textarea></div></div><p><label><input type="checkbox" name="verified" style="width:auto"> Source vérifiée (à cocher seulement après contrôle)</label></p><button class="primary">Publier sur cet appareil</button></form>
+<div class="section-title"><h2>Annonces enregistrées</h2><button class="secondary" id="reset">Réinitialiser les annonces de démonstration</button></div><div id="adminList" class="grid"></div>
+</section>
+</main>
+<footer>FasoOpportunités · Version prototype V1 · Les annonces d'exemple sont fictives. Vérifie toujours les informations auprès des organismes concernés.</footer>
+<script>
+const seed=[
+{id:1,category:"Emploi",title:"Exemple fictif — Assistant administratif",org:"Organisation de démonstration",location:"Ouagadougou",deadline:"2027-01-15",url:"",source:"Exemple pédagogique uniquement",description:"Annonce fictive destinée à montrer la présentation d'une offre. Ne pas candidater à cette annonce.",verified:false,date:"2026-12-03"},
+{id:2,category:"Stage",title:"Exemple fictif — Stagiaire en communication",org:"Entreprise de démonstration",location:"Bobo-Dioulasso",deadline:"2027-01-20",url:"",source:"Exemple pédagogique uniquement",description:"Exemple de fiche de stage. Remplace cette annonce par une opportunité réelle et contrôlée.",verified:false,date:"2026-12-03"},
+{id:3,category:"Bourse",title:"Exemple fictif — Programme de bourse",org:"Institution de démonstration",location:"National",deadline:"2027-02-01",url:"",source:"Exemple pédagogique uniquement",description:"Ceci n'est pas une vraie bourse. Cette fiche illustre les informations à afficher.",verified:false,date:"2026-12-03"}
+];
+let posts=JSON.parse(localStorage.getItem("fo_posts")||"null")||seed;
+let cat="Toutes",query="";
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem("fo_posts",JSON.stringify(posts))}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function card(p,admin=false){return `<article class="card"><span class="pill">${esc(p.category)}</span> ${p.verified?'<span class="pill">Source vérifiée</span>':'<span class="pill" style="background:#fff4dc;color:#755400">À vérifier</span>'}<h3>${esc(p.title)}</h3><div class="meta">${esc(p.org)} · ${esc(p.location||"Lieu non précisé")}</div><p class="desc">${esc(p.description)}</p><div class="meta">Date limite : ${esc(p.deadline||"Non précisée")}<br>Source : ${esc(p.source||"Non indiquée")}</div><div class="actions">${p.url?`<a class="secondary" href="${esc(p.url)}" target="_blank" rel="noopener">Voir l'annonce officielle ↗</a>`:""}<button class="secondary" onclick="share(${p.id})">Partager</button>${admin?`<button class="secondary" onclick="del(${p.id})">Supprimer</button>`:""}</div></article>`}
+function render(){let arr=posts.filter(p=>(cat==="Toutes"||p.category===cat)&&(`${p.title} ${p.org} ${p.location} ${p.description}`).toLowerCase().includes(query.toLowerCase()));$("#listing").innerHTML=arr.length?arr.map(p=>card(p)).join(""):'<div class="empty">Aucune annonce ne correspond à ta recherche.</div>';$("#count").textContent=arr.length+" annonce(s)";$("#adminList").innerHTML=posts.length?posts.map(p=>card(p,true)).join(""):'<div class="empty">Aucune annonce enregistrée.</div>'}
+function share(id){let p=posts.find(x=>x.id===id);let t=`${p.title}\nCatégorie : ${p.category}\nOrganisation : ${p.org}\nLieu : ${p.location||"Non précisé"}\nDate limite : ${p.deadline||"Non précisée"}\nSource : ${p.source||"Non indiquée"}\n${p.url||""}\n\nFasoOpportunités — vérifie les informations auprès de la source officielle.`;let u="https://wa.me/?text="+encodeURIComponent(t);window.open(u,"_blank")}
+function del(id){if(confirm("Supprimer cette annonce de cet appareil ?")){posts=posts.filter(p=>p.id!==id);save();render()}}
+window.share=share;window.del=del;
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["home","submit","about","admin"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==b.dataset.page));}));
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.cat;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("#searchBtn").onclick=()=>{query=$("#q").value;render()};$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();query=e.target.value;render()}});
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+$("#proposalForm").onsubmit=e=>{e.preventDefault();let d=formData(e.target);let proposals=JSON.parse(localStorage.getItem("fo_proposals")||"[]");proposals.push({...d,id:Date.now()});localStorage.setItem("fo_proposals",JSON.stringify(proposals));e.target.reset();$("#proposalMsg").textContent="Proposition enregistrée sur cet appareil. Elle n'a pas été transmise à un administrateur.";};
+$("#adminForm").onsubmit=e=>{e.preventDefault();let d=formData(e.target);posts.unshift({...d,id:Date.now(),verified:!!e.target.verified.checked,date:new Date().toISOString().slice(0,10)});save();e.target.reset();render();alert("Annonce ajoutée sur cet appareil.");};
+$("#reset").onclick=()=>{if(confirm("Réinitialiser les annonces et remettre les exemples fictifs ?")){posts=seed;save();render()}};
+render();
+</script></body></html>
